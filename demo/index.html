@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Breaux Offshore — Demo v3</title>
+<title>Breaux Offshore — Demo v5</title>
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Breaux Offshore">
@@ -263,6 +263,12 @@
     .contact-list { font-size: 19px; }
     .waves { height: 110px; }
   }
+
+  /* ---------- Header bar: solid #4285F4 (v-next) ---------- */
+  header, header.stuck { background: rgb(66, 133, 244) !important; border-bottom-color: rgba(10, 33, 72, .35) !important; }
+  header.stuck { box-shadow: 0 10px 30px rgba(10, 33, 72, .3); }
+  .nav-link { color: #fff; }
+  .nav-link::after { background: #fff; }
 </style>
 </head>
 <body>
@@ -485,6 +491,6 @@
 @media print{#demo-ver{display:none}}
 </style>
 <div id="demo-ver"><span>DEMO</span>
-<select aria-label="Website version" onchange="location.href=this.value"><option value="v1">Version 1 · Navy</option><option value="v2">Version 2 · Blue + gold</option><option value="v3" selected>Version 3 · Baby blue (latest)</option></select></div>
+<select aria-label="Website version" onchange="location.href=this.value"><option value="v1">Version 1 · Navy</option><option value="v2">Version 2 · Blue + gold</option><option value="v3">Version 3 · Baby blue</option><option value="v4">Version 4 · Top bar #346CF0</option><option value="v5" selected>Version 5 · Top bar #4285F4 (latest)</option></select></div>
 </body>
 </html>

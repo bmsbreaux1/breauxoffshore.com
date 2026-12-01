@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaux Offshore — Demo v5</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Breaux Offshore">
+<meta property="og:title" content="Breaux Offshore">
+<meta property="og:description" content="Boats, barges &amp; spreads for offshore work.">
+<meta property="og:image" content="https://breauxoffshore.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://breauxoffshore.com/assets/og-image.jpg">
+<meta name="description" content="Breaux Offshore Operators, LLC supplies vessels, barges and service spreads for offshore oil & gas, pipeline and decommissioning work in the Gulf of America.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+  :root {
+    --sky-1: #b4dbf7;   /* top of page */
+    --sky-2: #9fd2f5;
+    --sky-3: #89CFF0;   /* baby blue */
+    --sky-4: #79c0ee;
+    --tile: #c6dafc;
+    --tile-2: #b4cefa;
+    --navy: #0a2148;
+    --edge: rgba(189, 212, 251, .75);
+    --gold-lt: #F6DE8D;
+    --deck: #4285F4;    /* pitch deck blue */
+    --deck-soft: rgba(66, 133, 244, .5);
+    --deep: #1C4587;
+    --deep-2: #12305c;
+    --text: #0a2148;
+    --gold-grad: linear-gradient(135deg, #F6DE8D 0%, #D4AF37 45%, #A8841F 100%);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: #14335f; }
+  body {
+    margin: 0;
+    color: var(--navy);
+    font: 500 17px/1.6 "Barlow", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: var(--deck);
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .label { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .16em; font-weight: 600; }
+  .serif { font-family: "Playfair Display", Georgia, serif; }
+
+  /* ---------- Header: clear at top, floating glass once scrolled ---------- */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    border-bottom: 1px solid transparent;
+    transition: background .35s, border-color .35s, box-shadow .35s, backdrop-filter .35s;
+  }
+  .nav {
+    position: relative; max-width: 1160px; margin: 0 auto; padding: 0 24px; height: 96px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    transition: height .35s cubic-bezier(.2,.7,.2,1);
+  }
+  header {
+    background: linear-gradient(180deg, rgba(204, 223, 252, .7) 0%, rgba(180, 206, 250, .58) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+            backdrop-filter: blur(18px) saturate(170%);
+    border-bottom-color: rgba(10, 33, 72, .2);
+  }
+  header.stuck {
+    background: linear-gradient(180deg, rgba(204, 223, 252, .78) 0%, rgba(180, 206, 250, .68) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+            backdrop-filter: blur(18px) saturate(170%);
+    border-bottom-color: rgba(10, 33, 72, .28);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .45) inset, 0 10px 30px rgba(10, 33, 72, .28);
+  }
+  header.stuck .nav { height: 72px; }
+  .logo img { display: block; height: 74px; width: auto; filter: url(#logo-knockout); clip-path: inset(1% 1.5% 1% 1%); transition: height .4s cubic-bezier(.2,.7,.2,1); }
+  header.stuck .logo img { height: 56px; }
+  .nav-mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 12px; pointer-events: none; }
+  .nav-mid::before, .nav-mid::after { content: ""; width: 40px; height: 1.5px; background: var(--gold-grad); }
+  .nav-mid img { height: 22px; display: block; filter: drop-shadow(0 1px 1px rgba(18,48,92,.25)); }
+  .nav-right { display: flex; align-items: center; gap: 26px; }
+  .nav-link { text-decoration: none; font-weight: 600; color: var(--navy); position: relative; }
+  .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--navy); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  .nav-link:hover::after { transform: scaleX(1); }
+  .nav-phone { font-weight: 600; }
+
+  .btn {
+    display: inline-block; text-decoration: none; font-family: "Barlow Condensed", sans-serif;
+    text-transform: uppercase; letter-spacing: .07em; font-weight: 600; font-size: 17px;
+    padding: 13px 26px; border-radius: 999px; border: 2px solid transparent;
+    transition: transform .18s, box-shadow .18s, background .18s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-solid { background: var(--navy); color: #fff; box-shadow: 0 8px 22px rgba(10, 33, 72, .35); }
+  .btn-solid:hover { background: #12305c; box-shadow: 0 12px 28px rgba(10, 33, 72, .45), 0 0 0 4px rgba(10, 33, 72, .18); }
+  .btn-line { color: var(--navy); border-color: var(--navy); background: rgba(198, 218, 252, .35); }
+  .btn-line:hover { background: rgba(198, 218, 252, .7); }
+  .btn-sm { padding: 8px 20px; font-size: 15px; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; min-height: min(88vh, 800px); display: flex; align-items: center; padding-top: 96px; background: var(--navy); }
+  .hero-bg { position: absolute; inset: 0; }
+  .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity 1.4s ease; }
+  .slide.on { opacity: 1; animation: kb 8s ease-out forwards; }
+  @keyframes kb { from { transform: scale(1.03); } to { transform: scale(1.12); } }
+  .hero-bg::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(66,133,244,0) 62%, rgba(66,133,244,.85) 92%, var(--deck) 100%),
+      linear-gradient(90deg, rgba(10,33,72,.86) 0%, rgba(10,33,72,.62) 38%, rgba(10,33,72,.18) 72%, rgba(10,33,72,.1) 100%),
+      rgba(66,133,244,.22);
+  }
+  .hero-sketch {
+    position: absolute; right: 2%; bottom: 190px; width: min(520px, 46vw); aspect-ratio: 1600 / 1022;
+    background: #fff;
+    -webkit-mask: url("assets/boo-sketch.png") center / contain no-repeat;
+            mask: url("assets/boo-sketch.png") center / contain no-repeat;
+    opacity: .45; pointer-events: none; z-index: 0;
+  }
+  .hero .wrap { position: relative; width: 100%; padding-top: 56px; padding-bottom: 130px; }
+  .hero h1 em { color: var(--tile); }
+  .hero .lede, .hero .serves { color: #fff; }
+  .hero .lede { text-shadow: 0 1px 12px rgba(10,33,72,.5); }
+  .hero .eyebrow { color: #fff; border-color: rgba(198,218,252,.7); background: rgba(10,33,72,.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .hero .eyebrow i, .hero .serves span + span::before { background: var(--tile); }
+  .hero .btn-solid { background: var(--tile); color: var(--navy); }
+  .hero .btn-solid:hover { background: #dbe8fd; box-shadow: 0 12px 28px rgba(10,33,72,.5), 0 0 0 4px rgba(198,218,252,.25); }
+  .hero .btn-line { color: #fff; border-color: #fff; background: rgba(10,33,72,.25); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .hero .btn-line:hover { background: rgba(10,33,72,.5); }
+  .car-ctrl { position: absolute; right: 24px; bottom: 74px; z-index: 2; display: flex; align-items: center; gap: 14px; }
+  .car-btn { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(198,218,252,.8); background: rgba(10,33,72,.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; cursor: pointer; display: grid; place-items: center; transition: background .2s; }
+  .car-btn:hover { background: rgba(10,33,72,.8); }
+  .car-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .dots { display: flex; gap: 7px; }
+  .dots button { width: 8px; height: 8px; padding: 0; border-radius: 999px; border: 0; background: rgba(255,255,255,.5); cursor: pointer; transition: width .3s, background .3s; }
+  .dots button.on { width: 26px; background: #fff; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--navy); margin: 0 0 20px; padding: 6px 14px; border: 1px solid rgba(10, 33, 72, .45); border-radius: 999px; background: rgba(198, 218, 252, .4); }
+  .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--navy); display: block; }
+  h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: clamp(42px, 5.8vw, 74px); line-height: 1.02; letter-spacing: -.01em; color: #fff; margin: 0 0 24px; max-width: 12.5ch; }
+  h1 em { font-style: italic; color: var(--navy); }
+  .lede { font-size: 20px; max-width: 29em; color: var(--text); margin: 0 0 34px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+  .serves { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 13.5px; color: var(--navy); margin: 0; }
+  .serves b { font-weight: 600; opacity: .75; }
+  .serves span { display: inline-flex; align-items: center; gap: 18px; }
+  .serves span + span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--navy); }
+
+  /* ---------- Sections ---------- */
+  section { scroll-margin-top: 100px; }
+  .section-head { text-align: center; max-width: 660px; margin: 0 auto 46px; }
+  .kicker { font-size: 13.5px; color: var(--navy); margin: 0 0 10px; }
+  h2 { font-family: "Playfair Display", Georgia, serif; font-size: clamp(32px, 4vw, 46px); line-height: 1.1; color: #fff; margin: 0 0 12px; }
+  .section-head p { color: var(--text); margin: 0; }
+
+  .services { padding: 36px 0 96px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card {
+    position: relative; overflow: hidden;
+    background: linear-gradient(165deg, var(--tile) 0%, var(--tile-2) 100%);
+    border: 1.5px solid rgba(10, 33, 72, .22); border-radius: 10px; padding: 30px 28px 30px;
+    box-shadow: 0 12px 30px rgba(10, 33, 72, .25);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 20px 44px rgba(10, 33, 72, .36); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--navy); box-shadow: 0 6px 16px rgba(10, 33, 72, .3); }
+  .icon svg { width: 28px; height: 28px; stroke: #dbe8fd; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .num { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600; font-size: 34px; line-height: 1; color: rgba(10, 33, 72, .35); }
+  h3 { font-family: "Playfair Display", Georgia, serif; font-size: 26px; color: var(--navy); margin: 0 0 8px; line-height: 1.15; }
+  .card p { margin: 0 0 18px; color: var(--text); font-size: 16px; }
+  .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags li { font-size: 13.5px; font-weight: 500; color: var(--navy); background: rgba(66, 133, 244, .2); border: 1px solid rgba(10, 33, 72, .3); padding: 3px 11px; border-radius: 999px; }
+
+  /* ---------- How it works ---------- */
+  .steps { padding: 0 0 96px; }
+  .step-row { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .step-row::before { content: ""; position: absolute; left: 8%; right: 8%; top: 27px; height: 2px; background: repeating-linear-gradient(90deg, var(--navy) 0 10px, transparent 10px 20px); opacity: .5; }
+  .step { position: relative; text-align: center; padding: 0 12px; }
+  .dot { position: relative; width: 56px; height: 56px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; background: var(--tile); border: 2px solid var(--navy); color: var(--navy); font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 22px; box-shadow: 0 0 0 6px rgba(198, 218, 252, .35); }
+  .step h3 { font-size: 23px; }
+  .step p { margin: 0 auto; max-width: 26em; color: var(--text); font-size: 16px; }
+
+  /* ---------- Statement ---------- */
+  .statement { padding: 0 0 96px; text-align: center; }
+  .statement img { height: 30px; margin-bottom: 18px; filter: drop-shadow(0 2px 2px rgba(18,48,92,.25)); }
+  .statement p { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.25; color: #fff; max-width: 21em; margin: 0 auto; }
+  .statement p b { color: var(--navy); font-weight: 600; }
+
+  /* ---------- Contact ---------- */
+  .contact { padding: 0 0 30px; }
+  .contact-card {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px;
+    background: linear-gradient(135deg, var(--tile) 0%, var(--tile-2) 100%);
+    border: 1.5px solid rgba(10, 33, 72, .22); border-radius: 10px; padding: 46px 52px;
+    box-shadow: 0 16px 44px rgba(10, 33, 72, .3);
+  }
+  .contact h2 { margin: 0 0 6px; color: var(--navy); }
+  .contact p { margin: 0 0 22px; color: var(--text); }
+  .contact-list { display: grid; gap: 4px; font-size: 21px; font-weight: 600; color: var(--navy); }
+  .contact-list small { display: block; font: 600 12.5px "Barlow Condensed", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: rgba(10, 33, 72, .65); margin-top: 12px; }
+  .contact-list small:first-child { margin-top: 0; }
+  .contact-list a { text-decoration: none; }
+  .contact-list a:hover { text-decoration: underline; text-decoration-color: var(--navy); }
+
+  /* ---------- Water ---------- */
+  .water { position: relative; margin-top: 10px; }
+  .water { padding-top: 120px; }
+  .waves { position: relative; z-index: 1; display: block; width: 100%; height: 210px; margin-bottom: -2px; }
+  .wave-a { animation: drift 16s ease-in-out infinite alternate; }
+  .wave-b { animation: drift 11s ease-in-out infinite alternate-reverse; }
+  .wave-c { animation: drift 8s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+  .sea { position: relative; z-index: 1; background: linear-gradient(180deg, #2456b4 0%, #1e4a9c 38%, #183d80 72%, #14335f 100%); color: #dbe8fd; font-size: 14px; }
+  .sea .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 44px; padding-bottom: 40px; }
+  .sea .f-brand { display: flex; align-items: center; gap: 10px; }
+  .sea img { height: 18px; }
+  .sea a { text-decoration: none; }
+  .sea a:hover { text-decoration: underline; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .wave-a, .wave-b, .wave-c { animation: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 980px) {
+    .nav-link:not(.nav-phone) { display: none; }
+  }
+  @media (max-width: 900px) {
+    .grid, .step-row { grid-template-columns: 1fr; }
+    .step-row { gap: 36px; }
+    .step-row::before { display: none; }
+    .hero-bg::after { background:
+      linear-gradient(180deg, rgba(66,133,244,0) 62%, rgba(66,133,244,.85) 92%, var(--deck) 100%),
+      rgba(10,33,72,.66); }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    .nav { height: 76px; padding: 0 16px; }
+    header.stuck .nav { height: 62px; }
+    .logo img { height: 54px; }
+    header.stuck .logo img { height: 44px; }
+    .nav-phone { display: none; }
+    .nav-mid::before, .nav-mid::after { width: 12px; }
+    .nav-mid img { height: 17px; }
+    .nav-mid { gap: 8px; }
+    .hero { padding-top: 76px; }
+    .hero { min-height: 0; }
+    .hero .wrap { padding-top: 40px; padding-bottom: 150px; }
+    .car-ctrl { right: 16px; bottom: 70px; }
+    .hero-sketch { width: 80vw; bottom: 90px; }
+    .water { padding-top: 110px; }
+    .lede { font-size: 18px; }
+    .services, .steps, .statement { padding-bottom: 68px; }
+    .contact-card { padding: 32px 24px; }
+    .contact-list { font-size: 19px; }
+    .waves { height: 110px; }
+  }
+
+  /* ---------- Header bar: solid #4285F4 (v-next) ---------- */
+  header, header.stuck { background: rgb(66, 133, 244) !important; border-bottom-color: rgba(10, 33, 72, .35) !important; }
+  header.stuck { box-shadow: 0 10px 30px rgba(10, 33, 72, .3); }
+  .nav-link { color: #fff; }
+  .nav-link::after { background: #fff; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="logo-knockout" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0 0 0 0 0.039  0 0 0 0 0.129  0 0 0 0 0.282  -1.2 -1.2 -1.2 0 3.4"/>
+  </filter>
+</svg>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top" aria-label="Breaux Offshore Operators, LLC — home">
+      <img src="assets/boo-logo-wide.png" alt="B.O.O. — Breaux Offshore Operators, LLC">
+    </a>
+    <div class="nav-mid" aria-hidden="true"><img src="assets/fleur.svg" alt=""></div>
+    <nav class="nav-right">
+      <a class="nav-link" href="#services">Services</a>
+      <a class="nav-link" href="#how">How it works</a>
+      <a class="nav-link nav-phone" href="tel:+15044532379">504.453.2379</a>
+      <a class="btn btn-solid btn-sm" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero carousel" aria-roledescription="carousel" aria-label="Offshore photos">
+    <div class="hero-bg" aria-hidden="true">
+      <img class="slide on" src="assets/hero/hero-01.jpg" alt="">
+      <img class="slide" src="assets/hero/hero-02.jpg" alt="" loading="lazy">
+      <img class="slide" src="assets/hero/hero-03.jpg" alt="" loading="lazy">
+      <img class="slide" src="assets/hero/hero-04.jpg" alt="" loading="lazy">
+      <img class="slide" src="assets/hero/hero-05.jpg" alt="" loading="lazy">
+      <img class="slide" src="assets/hero/hero-06.jpg" alt="" loading="lazy">
+      <img class="slide" src="assets/hero/hero-07.jpg" alt="" loading="lazy">
+      <img class="slide" src="assets/hero/hero-08.jpg" alt="" loading="lazy">
+    </div>
+    <div class="wrap">
+      <p class="eyebrow label reveal"><i></i>Gulf of America · Oil &amp; Gas · Decom</p>
+      <h1 class="reveal" style="--d:.08s">Boats, barges &amp; spreads for <em>offshore work.</em></h1>
+      <p class="lede reveal" style="--d:.16s">Breaux Offshore finds the right vessel for the job and puts it to work: crewboats, supply boats, liftboats, barges and the spreads that go with them.</p>
+      <div class="ctas reveal" style="--d:.24s">
+        <a class="btn btn-solid" href="mailto:britt@breauxoffshore.com">Request a vessel</a>
+        <a class="btn btn-line" href="tel:+15044532379">Call 504.453.2379</a>
+      </div>
+      <p class="serves label reveal" style="--d:.32s"><b>Serving</b><span>Operators</span><span>Midstream</span><span>Offshore Contractors</span></p>
+      <div class="car-ctrl">
+        <button class="car-btn car-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="dots"></div>
+        <button class="car-btn car-next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker label">Services</p>
+        <h2>What we do</h2>
+        <p>Vessel sourcing, chartering and project support, from one spot job to a full campaign.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="card-top">
+            <div class="icon"><svg viewBox="0 0 32 32"><path d="M3 20h26l-3.5 6h-19z"/><path d="M9 20v-6h9l4 6"/><path d="M13 14V8h3v6"/><path d="M2 29c2 0 2-1.4 4-1.4S8 29 10 29s2-1.4 4-1.4 2 1.4 4 1.4 2-1.4 4-1.4 2 1.4 4 1.4 2-1.4 4-1.4"/></svg></div>
+            <span class="num">01</span>
+          </div>
+          <h3>Boats &amp; Barges</h3>
+          <p>Vessel sourcing and chartering, from spot jobs to term work.</p>
+          <ul class="tags">
+            <li>FSV / Crewboats</li><li>PSV</li><li>MPSV</li><li>Liftboats</li>
+            <li>Derrick Barges</li><li>Barges</li><li>DSV</li><li>Tugs</li><li>Utility Boats</li>
+          </ul>
+        </article>
+        <article class="card reveal" style="--d:.1s">
+          <div class="card-top">
+            <div class="icon"><svg viewBox="0 0 32 32"><path d="M6 28V6l16 5"/><path d="M6 12l10-3"/><path d="M22 11v8"/><path d="M22 19a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 28h14"/><path d="M6 20h5v8"/></svg></div>
+            <span class="num">02</span>
+          </div>
+          <h3>Service Spreads</h3>
+          <p>Equipment and crews put together around the scope.</p>
+          <ul class="tags">
+            <li>Dive</li><li>P&amp;A</li><li>Pipeline</li><li>Downhole</li>
+            <li>ROV</li><li>Quarters</li><li>Rentals</li><li>Docks &amp; Shorebase</li>
+          </ul>
+        </article>
+        <article class="card reveal" style="--d:.2s">
+          <div class="card-top">
+            <div class="icon"><svg viewBox="0 0 32 32"><path d="M9 4h10l5 5v19H9z"/><path d="M19 4v5h5"/><path d="M13 15h7M13 19h7M13 23h4"/></svg></div>
+            <span class="num">03</span>
+          </div>
+          <h3>Commercial Support</h3>
+          <p>The paperwork and project work that gets the job done.</p>
+          <ul class="tags">
+            <li>MSA / MTC</li><li>RFQs</li><li>Bids &amp; Proposals</li>
+            <li>Project Management</li><li>Technical Labor</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker label">How it works</p>
+        <h2>From scope to boat on location</h2>
+      </div>
+      <div class="step-row">
+        <div class="step reveal">
+          <div class="dot">1</div>
+          <h3>Send the scope</h3>
+          <p>Tell us the job, the location and the dates.</p>
+        </div>
+        <div class="step reveal" style="--d:.1s">
+          <div class="dot">2</div>
+          <h3>We find the options</h3>
+          <p>We come back with vessels and spreads that fit the work.</p>
+        </div>
+        <div class="step reveal" style="--d:.2s">
+          <div class="dot">3</div>
+          <h3>Put it to work</h3>
+          <p>We handle the paperwork and get the boat on the job.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="wrap reveal">
+      <img src="assets/fleur.svg" alt="">
+      <p>We know the fleet, the operators, and <b>which boats fit each job.</b></p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <div>
+          <h2>Need a boat?</h2>
+          <p>Send the scope and dates. We'll come back with options.</p>
+          <a class="btn btn-solid" href="mailto:britt@breauxoffshore.com">Request a vessel</a>
+        </div>
+        <div class="contact-list">
+          <small>Email</small>
+          <a href="mailto:britt@breauxoffshore.com">britt@breauxoffshore.com</a>
+          <small>Phone</small>
+          <a href="tel:+15044532379">504.453.2379</a>
+          <small>Office</small>
+          <span>Kingwood, Texas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="water">
+  <div class="hero-sketch" aria-hidden="true"></div>
+  <svg class="waves" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true">
+    <path class="wave-a" fill="#3a79e6" fill-opacity=".9" d="M-80 96 C 120 50 300 50 480 86 C 660 122 820 124 1000 88 C 1180 52 1340 54 1520 84 L1520 210 L-80 210 Z"/>
+    <path class="wave-b" fill="#326cd6" d="M-80 126 C 120 96 300 96 480 124 C 660 152 840 154 1020 126 C 1200 98 1340 100 1520 122 L1520 210 L-80 210 Z"/>
+    <path class="wave-c" fill="#2b60c5" d="M-80 156 C 140 136 320 136 500 154 C 680 172 860 174 1040 156 C 1220 138 1360 140 1520 154 L1520 210 L-80 210 Z"/>
+    <path fill="#2456b4" d="M0 184 C 200 172 380 172 560 182 C 740 192 920 194 1100 184 C 1260 175 1360 176 1440 182 L1440 210 L0 210 Z"/>
+  </svg>
+  <div class="sea">
+    <div class="wrap">
+      <span class="f-brand"><img src="assets/fleur.svg" alt="">© 2026 Breaux Offshore Operators, LLC</span>
+      <span><a href="mailto:britt@breauxoffshore.com">britt@breauxoffshore.com</a> · <a href="tel:+15044532379">504.453.2379</a> · Kingwood, Texas</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var header = document.querySelector("header");
+    var onScroll = function () { header.classList.toggle("stuck", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Hero carousel
+    (function () {
+      var car = document.querySelector(".carousel");
+      if (!car) return;
+      var slides = car.querySelectorAll(".slide"), dots = car.querySelector(".dots"), i = 0, timer;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      slides.forEach(function (_, n) {
+        var b = document.createElement("button");
+        b.setAttribute("aria-label", "Photo " + (n + 1));
+        b.addEventListener("click", function () { go(n); start(); });
+        dots.appendChild(b);
+      });
+      function go(n) {
+        slides[i].classList.remove("on"); dots.children[i].classList.remove("on");
+        i = (n + slides.length) % slides.length;
+        slides[i].loading = "eager";
+        slides[i].classList.add("on"); dots.children[i].classList.add("on");
+      }
+      function start() { clearInterval(timer); if (!reduce) timer = setInterval(function () { go(i + 1); }, 6000); }
+      car.querySelector(".car-prev").addEventListener("click", function () { go(i - 1); start(); });
+      car.querySelector(".car-next").addEventListener("click", function () { go(i + 1); start(); });
+      dots.children[0].classList.add("on");
+      start();
+    })();
+
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+<!-- demo version picker -->
+<style>
+#demo-ver{position:fixed;left:16px;bottom:16px;z-index:2147483647;display:flex;align-items:center;gap:8px;
+  background:#0a2148;color:#fff;padding:8px 10px;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.3);
+  font:600 13px/1 "Barlow",system-ui,sans-serif;letter-spacing:.02em}
+#demo-ver select{font:inherit;color:#0a2148;background:#fff;border:0;border-radius:4px;padding:6px 8px;cursor:pointer}
+@media print{#demo-ver{display:none}}
+</style>
+<div id="demo-ver"><span>DEMO</span>
+<select aria-label="Website version" onchange="location.href=this.value"><option value="v1">Version 1 · Navy</option><option value="v2">Version 2 · Blue + gold</option><option value="v3">Version 3 · Baby blue</option><option value="v4">Version 4 · Top bar #346CF0</option><option value="v5" selected>Version 5 · Top bar #4285F4 (latest)</option></select></div>
+</body>
+</html>
