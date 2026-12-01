@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaux Offshore — Demo v2</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Breaux Offshore Operators, LLC supplies vessels, barges and service spreads for offshore oil & gas, pipeline and decommissioning work in the Gulf of America.">
+<link rel="icon" type="image/svg+xml" href="assets/fleur.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky-50: #f3f9fe;
+    --sky-100: #e2f0fc;
+    --sky-200: #c9e3f8;
+    --sky-300: #a9d1f2;
+    --blue: #4285F4;
+    --deep: #1C4587;
+    --deep-2: #14335f;
+    --ink: #17304f;
+    --muted: #4d6380;
+    --gold: #D4AF37;
+    --gold-hi: #F3D981;
+    --gold-lo: #9C7A1C;
+    --gold-grad: linear-gradient(135deg, #F6DE8D 0%, #D4AF37 45%, #A8841F 100%);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font: 400 17px/1.6 "Barlow", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .serif { font-family: "Playfair Display", Georgia, serif; }
+  .label { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .16em; font-weight: 600; }
+
+  .gold-rule { height: 5px; background: var(--gold-grad); }
+
+  /* Header */
+  header { background: var(--sky-50); border-bottom: 1px solid var(--sky-200); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 88px; }
+  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .brand img { height: 52px; width: auto; display: block; }
+  .brand-name { line-height: 1.05; }
+  .brand-name b { display: block; font-family: "Playfair Display", Georgia, serif; font-weight: 800; font-size: 25px; color: var(--deep); letter-spacing: .01em; }
+  .brand-name span { display: block; font-size: 12px; color: var(--gold-lo); margin-top: 4px; }
+  .bar-right { display: flex; align-items: center; gap: 22px; }
+  .bar-phone { text-decoration: none; font-weight: 600; color: var(--deep); }
+  .btn {
+    display: inline-block; text-decoration: none; font-family: "Barlow Condensed", sans-serif;
+    text-transform: uppercase; letter-spacing: .06em; font-weight: 600; font-size: 17px;
+    padding: 12px 24px; border-radius: 999px; border: 2px solid transparent; transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-gold { background: var(--gold-grad); color: var(--deep-2); border-color: #b8922a; box-shadow: 0 2px 0 #8a6b18, 0 6px 18px rgba(156,122,28,.25); }
+  .btn-line { color: var(--deep); border-color: var(--deep); background: rgba(255,255,255,.35); }
+  .btn-line:hover { background: rgba(255,255,255,.7); }
+  .btn-sm { padding: 8px 18px; font-size: 15px; }
+
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 78% 30%, rgba(255,255,255,.7) 0%, rgba(255,255,255,0) 55%),
+      linear-gradient(180deg, var(--sky-100) 0%, var(--sky-300) 100%);
+  }
+  .hero-sketch {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
+    background: var(--deep);
+    -webkit-mask: url("assets/boo-sketch.png") right bottom / auto 100% no-repeat;
+            mask: url("assets/boo-sketch.png") right bottom / auto 100% no-repeat;
+    opacity: .16; pointer-events: none;
+  }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 40px; padding-top: 88px; padding-bottom: 104px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--deep); margin: 0 0 18px; }
+  .eyebrow img { height: 16px; }
+  h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: clamp(40px, 5.6vw, 68px); line-height: 1.04; color: var(--deep-2); margin: 0 0 22px; }
+  h1 em { font-style: italic; color: var(--deep); white-space: nowrap; }
+  .lede { font-size: 20px; max-width: 30em; color: var(--muted); margin: 0 0 34px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Emblem: signage badge */
+  .emblem { justify-self: center; width: min(360px, 100%); aspect-ratio: 1; position: relative; }
+  .emblem svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .emblem .fleur { position: absolute; left: 50%; top: 50%; width: 40%; transform: translate(-50%, -54%); filter: drop-shadow(0 4px 6px rgba(20,51,95,.25)); }
+
+  /* Services */
+  .services { padding: 92px 0 80px; background: #fff; }
+  .section-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+  .divider { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 14px; }
+  .divider::before, .divider::after { content: ""; height: 2px; width: 64px; background: var(--gold-grad); }
+  .divider img { height: 26px; }
+  h2 { font-family: "Playfair Display", Georgia, serif; font-size: clamp(32px, 4vw, 44px); line-height: 1.1; color: var(--deep-2); margin: 0 0 10px; }
+  .section-head p { color: var(--muted); margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card {
+    position: relative; background: var(--sky-50); border: 1px solid var(--sky-200); border-radius: 14px;
+    padding: 34px 28px 30px; box-shadow: 0 1px 0 #fff inset;
+  }
+  .card::before { content: ""; position: absolute; left: 28px; right: 28px; top: -1px; height: 3px; background: var(--gold-grad); border-radius: 0 0 3px 3px; }
+  .card .num { font-size: 13px; color: var(--gold-lo); }
+  h3 { font-family: "Playfair Display", Georgia, serif; font-size: 25px; color: var(--deep); margin: 6px 0 8px; line-height: 1.15; }
+  .card p { margin: 0 0 18px; color: var(--muted); font-size: 16px; }
+  .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags li { font-size: 13.5px; font-weight: 500; color: var(--deep); background: var(--sky-200); padding: 4px 11px; border-radius: 999px; }
+
+  /* Contact */
+  .contact { background: linear-gradient(180deg, var(--sky-300) 0%, var(--sky-200) 100%); }
+  .contact-card {
+    position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px;
+    background: #fff; border-radius: 18px; padding: 44px 48px; margin: 0 auto;
+    box-shadow: 0 12px 40px rgba(28,69,135,.14); border: 1px solid var(--sky-200);
+  }
+  .contact .wrap { padding-top: 72px; padding-bottom: 72px; }
+  .contact h2 { margin: 0 0 6px; }
+  .contact p { margin: 0; color: var(--muted); }
+  .contact-list { display: grid; gap: 6px; font-size: 20px; font-weight: 600; color: var(--deep); }
+  .contact-list a { text-decoration: none; }
+  .contact-list a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+  .contact-list span { color: var(--muted); font-weight: 500; font-size: 17px; }
+
+  footer { background: var(--deep-2); color: #b7cbe6; font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 20px; padding-bottom: 20px; }
+  footer .f-brand { display: flex; align-items: center; gap: 10px; }
+  footer img { height: 18px; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 200px; }
+    .emblem { width: 220px; grid-row: 1; justify-self: start; }
+    .grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    .bar { height: 72px; }
+    .brand img { height: 40px; }
+    .brand-name b { font-size: 20px; }
+    .brand-name span { font-size: 10.5px; }
+    .bar-phone { display: none; }
+    .emblem { width: 150px; }
+    .hero-grid { padding-top: 36px; padding-bottom: 150px; gap: 24px; }
+    .hero-sketch { height: 130px; }
+    .lede { font-size: 18px; }
+    .services { padding: 64px 0 56px; }
+    .contact-card { padding: 32px 24px; }
+    .contact-list { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="gold-rule"></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Breaux Offshore Operators, LLC — home">
+      <img src="assets/fleur.svg" alt="">
+      <div class="brand-name"><b>Breaux Offshore</b><span class="label">Operators, LLC</span></div>
+    </a>
+    <div class="bar-right">
+      <a class="bar-phone" href="tel:+15044532379">504.453.2379</a>
+      <a class="btn btn-gold btn-sm" href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-sketch" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow label"><img src="assets/fleur.svg" alt="">Gulf of America · Offshore Oil &amp; Gas · Decom</p>
+        <h1>Boats, barges &amp; spreads for <em>offshore work.</em></h1>
+        <p class="lede">Breaux Offshore finds the right vessel for the job and puts it to work: crewboats, supply boats, liftboats, barges and the spreads that go with them.</p>
+        <div class="ctas">
+          <a class="btn btn-gold" href="mailto:britt@breauxoffshore.com">Request a vessel</a>
+          <a class="btn btn-line" href="tel:+15044532379">Call 504.453.2379</a>
+        </div>
+      </div>
+
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F6DE8D"/><stop offset=".45" stop-color="#D4AF37"/><stop offset="1" stop-color="#9C7A1C"/>
+            </linearGradient>
+            <path id="ringTop" d="M 30 100 A 70 70 0 0 1 170 100"/>
+            <path id="ringBot" d="M 22 100 A 78 78 0 0 0 178 100"/>
+          </defs>
+          <circle cx="100" cy="100" r="97" fill="#1C4587"/>
+          <circle cx="100" cy="100" r="92" fill="none" stroke="url(#gg)" stroke-width="2.5"/>
+          <circle cx="100" cy="100" r="62" fill="#f3f9fe"/>
+          <circle cx="100" cy="100" r="62" fill="none" stroke="url(#gg)" stroke-width="2"/>
+          <text font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="13" letter-spacing="3.2" fill="#F3D981">
+            <textPath href="#ringTop" startOffset="50%" text-anchor="middle">BREAUX OFFSHORE</textPath>
+          </text>
+          <text font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="10.5" letter-spacing="2.6" fill="#c9e3f8">
+            <textPath href="#ringBot" startOffset="50%" text-anchor="middle">GULF OF AMERICA</textPath>
+          </text>
+          <circle cx="23" cy="100" r="2.6" fill="url(#gg)"/>
+          <circle cx="177" cy="100" r="2.6" fill="url(#gg)"/>
+        </svg>
+        <img class="fleur" src="assets/fleur.svg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="divider"><img src="assets/fleur.svg" alt=""></div>
+        <h2>What we do</h2>
+        <p>Vessel sourcing, chartering and project support for operators, contractors and midstream companies.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="num label">01</div>
+          <h3>Boats &amp; Barges</h3>
+          <p>Vessel sourcing and chartering, from spot jobs to term work.</p>
+          <ul class="tags">
+            <li>FSV / Crewboats</li><li>PSV</li><li>MPSV</li><li>Liftboats</li>
+            <li>Derrick Barges</li><li>Barges</li><li>DSV</li><li>Tugs</li><li>Utility Boats</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="num label">02</div>
+          <h3>Service Spreads</h3>
+          <p>Equipment and crews put together around the scope.</p>
+          <ul class="tags">
+            <li>Dive</li><li>P&amp;A</li><li>Pipeline</li><li>Downhole</li>
+            <li>ROV</li><li>Quarters</li><li>Rentals</li><li>Docks &amp; Shorebase</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="num label">03</div>
+          <h3>Commercial Support</h3>
+          <p>The paperwork and project work that gets the job done.</p>
+          <ul class="tags">
+            <li>MSA / MTC</li><li>RFQs</li><li>Bids &amp; Proposals</li>
+            <li>Project Management</li><li>Technical Labor</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <h2>Need a boat?</h2>
+          <p>Send the scope and dates. We'll come back with options.</p>
+        </div>
+        <div class="contact-list">
+          <a href="mailto:britt@breauxoffshore.com">britt@breauxoffshore.com</a>
+          <a href="tel:+15044532379">504.453.2379</a>
+          <span>Kingwood, Texas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="gold-rule"></div>
+<footer>
+  <div class="wrap">
+    <span class="f-brand"><img src="assets/fleur.svg" alt="">© 2026 Breaux Offshore Operators, LLC</span>
+    <span>Kingwood, Texas</span>
+  </div>
+</footer>
+
+
+<!-- demo version picker -->
+<style>
+#demo-ver{position:fixed;left:16px;bottom:16px;z-index:2147483647;display:flex;align-items:center;gap:8px;
+  background:#0a2148;color:#fff;padding:8px 10px;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.3);
+  font:600 13px/1 "Barlow",system-ui,sans-serif;letter-spacing:.02em}
+#demo-ver select{font:inherit;color:#0a2148;background:#fff;border:0;border-radius:4px;padding:6px 8px;cursor:pointer}
+@media print{#demo-ver{display:none}}
+</style>
+<div id="demo-ver"><span>DEMO</span>
+<select aria-label="Website version" onchange="location.href=this.value"><option value="v1">Version 1 · Navy</option><option value="v2" selected>Version 2 · Blue + gold</option><option value="v3">Version 3 · Baby blue (latest)</option></select></div>
+</body>
+</html>

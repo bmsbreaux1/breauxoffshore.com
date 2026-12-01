@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaux Offshore — Demo v1</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Breaux Offshore Operators, LLC supplies vessels, barges and service spreads for offshore oil & gas, pipeline and decommissioning work in the Gulf of America.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #07385B;
+    --navy-deep: #052a45;
+    --ink: #13212c;
+    --muted: #55636e;
+    --line: #dfe5ea;
+    --paper: #ffffff;
+    --mist: #f3f6f8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 17px/1.6 "Barlow", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3, .eyebrow, .btn, .nav-cta {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    letter-spacing: .01em;
+  }
+
+  /* Header */
+  header { background: #fffefc; border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 96px; }
+  .logo img { display: block; height: 76px; width: auto; mix-blend-mode: multiply; }
+  .bar-right { display: flex; align-items: center; gap: 22px; }
+  .bar-phone { text-decoration: none; font-weight: 600; color: var(--navy); }
+  .nav-cta {
+    text-decoration: none; text-transform: uppercase; font-weight: 600; font-size: 16px;
+    color: #fff; background: var(--navy); padding: 9px 18px; border-radius: 3px;
+  }
+  .nav-cta:hover { background: var(--navy-deep); }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--navy) 38%, rgba(7,56,91,.55) 70%, rgba(7,56,91,.2) 100%);
+    pointer-events: none;
+  }
+  .hero-art {
+    position: absolute; right: -60px; bottom: -10px; width: min(820px, 72vw);
+    filter: invert(1); opacity: .32; pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 104px; padding-bottom: 112px; }
+  .eyebrow { text-transform: uppercase; font-weight: 600; font-size: 15px; letter-spacing: .14em; color: #a9c6dc; margin: 0 0 14px; }
+  h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1; font-weight: 700; margin: 0 0 22px; max-width: 15ch; text-transform: uppercase; }
+  .lede { font-size: 20px; max-width: 30em; color: #dce8f1; margin: 0 0 34px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; text-decoration: none; text-transform: uppercase; font-weight: 600;
+    font-size: 18px; padding: 13px 26px; border-radius: 3px; border: 2px solid #fff;
+  }
+  .btn-solid { background: #fff; color: var(--navy); }
+  .btn-solid:hover { background: #e7eff5; border-color: #e7eff5; }
+  .btn-ghost { color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); }
+
+  /* Services */
+  .services { padding: 88px 0 72px; }
+  .section-head { max-width: 640px; margin-bottom: 44px; }
+  h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.05; text-transform: uppercase; color: var(--navy); margin: 0 0 12px; }
+  .section-head p { color: var(--muted); margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { border-top: 4px solid var(--navy); background: var(--mist); padding: 28px 28px 30px; }
+  .card .num { font-family: "Barlow Condensed", sans-serif; font-weight: 600; color: #8aa3b6; font-size: 15px; letter-spacing: .12em; }
+  h3 { font-size: 26px; text-transform: uppercase; color: var(--navy); margin: 4px 0 10px; line-height: 1.1; }
+  .card p { margin: 0 0 16px; color: var(--muted); font-size: 16px; }
+  .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags li { font-size: 13.5px; font-weight: 500; color: var(--navy); background: #fff; border: 1px solid var(--line); padding: 3px 9px; border-radius: 2px; }
+
+  /* Contact */
+  .contact { background: var(--navy-deep); color: #fff; }
+  .contact .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; padding-top: 64px; padding-bottom: 64px; }
+  .contact h2 { color: #fff; margin: 0 0 6px; }
+  .contact p { margin: 0; color: #b9cfdf; }
+  .contact-list { display: grid; gap: 6px; font-size: 20px; font-weight: 500; }
+  .contact-list a { text-decoration: none; }
+  .contact-list a:hover { text-decoration: underline; }
+  .contact-list span { color: #b9cfdf; font-size: 17px; }
+
+  footer { background: #031d30; color: #8ea6b8; font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 20px; padding-bottom: 20px; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    .bar { height: 72px; }
+    .logo img { height: 56px; }
+    .bar-phone { display: none; }
+    .hero .wrap { padding-top: 64px; padding-bottom: 200px; }
+    .hero::after { background: linear-gradient(180deg, var(--navy) 0%, var(--navy) 55%, rgba(7,56,91,.4) 100%); }
+    .hero-art { width: 120vw; right: -30vw; opacity: .28; }
+    .lede { font-size: 18px; }
+    .services { padding: 60px 0 52px; }
+    .contact-list { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Breaux Offshore Operators, LLC — home">
+      <img src="assets/boo-logo-wide.png" alt="B.O.O. — Breaux Offshore Operators, LLC">
+    </a>
+    <div class="bar-right">
+      <a class="bar-phone" href="tel:+15044532379">504.453.2379</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="hero-art" src="assets/boo-sketch.png" alt="">
+    <div class="wrap">
+      <p class="eyebrow">Gulf of America · Offshore Oil &amp; Gas · Decom</p>
+      <h1>Boats, barges &amp; spreads for offshore work.</h1>
+      <p class="lede">Breaux Offshore finds the right vessel for the job and puts it to work: crewboats, supply boats, liftboats, barges and the spreads that go with them.</p>
+      <div class="ctas">
+        <a class="btn btn-solid" href="mailto:britt@breauxoffshore.com">Request a vessel</a>
+        <a class="btn btn-ghost" href="tel:+15044532379">Call 504.453.2379</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What we do</h2>
+        <p>Vessel sourcing, chartering and project support for operators, contractors and midstream companies.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="num">01</div>
+          <h3>Boats &amp; Barges</h3>
+          <p>Vessel sourcing and chartering, from spot jobs to term work.</p>
+          <ul class="tags">
+            <li>FSV / Crewboats</li><li>PSV</li><li>MPSV</li><li>Liftboats</li>
+            <li>Derrick Barges</li><li>Barges</li><li>DSV</li><li>Tugs</li><li>Utility Boats</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="num">02</div>
+          <h3>Service Spreads</h3>
+          <p>Equipment and crews put together around the scope.</p>
+          <ul class="tags">
+            <li>Dive</li><li>P&amp;A</li><li>Pipeline</li><li>Downhole</li>
+            <li>ROV</li><li>Quarters</li><li>Rentals</li><li>Docks &amp; Shorebase</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="num">03</div>
+          <h3>Commercial Support</h3>
+          <p>The paperwork and project work that gets the job done.</p>
+          <ul class="tags">
+            <li>MSA / MTC</li><li>RFQs</li><li>Bids &amp; Proposals</li>
+            <li>Project Management</li><li>Technical Labor</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Need a boat?</h2>
+        <p>Send the scope and dates. We'll come back with options.</p>
+      </div>
+      <div class="contact-list">
+        <a href="mailto:britt@breauxoffshore.com">britt@breauxoffshore.com</a>
+        <a href="tel:+15044532379">504.453.2379</a>
+        <span>Kingwood, Texas</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Breaux Offshore Operators, LLC</span>
+    <span>Kingwood, Texas</span>
+  </div>
+</footer>
+
+
+<!-- demo version picker -->
+<style>
+#demo-ver{position:fixed;left:16px;bottom:16px;z-index:2147483647;display:flex;align-items:center;gap:8px;
+  background:#0a2148;color:#fff;padding:8px 10px;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.3);
+  font:600 13px/1 "Barlow",system-ui,sans-serif;letter-spacing:.02em}
+#demo-ver select{font:inherit;color:#0a2148;background:#fff;border:0;border-radius:4px;padding:6px 8px;cursor:pointer}
+@media print{#demo-ver{display:none}}
+</style>
+<div id="demo-ver"><span>DEMO</span>
+<select aria-label="Website version" onchange="location.href=this.value"><option value="v1" selected>Version 1 · Navy</option><option value="v2">Version 2 · Blue + gold</option><option value="v3">Version 3 · Baby blue (latest)</option></select></div>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Breaux Offshore — Demo</title>
+<title>Breaux Offshore — Demo v3</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Breaux Offshore Operators, LLC supplies vessels, barges and service spreads for offshore oil & gas, pipeline and decommissioning work in the Gulf of America.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -466,5 +466,16 @@
     items.forEach(function (el) { io.observe(el); });
   })();
 </script>
+
+<!-- demo version picker -->
+<style>
+#demo-ver{position:fixed;left:16px;bottom:16px;z-index:2147483647;display:flex;align-items:center;gap:8px;
+  background:#0a2148;color:#fff;padding:8px 10px;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.3);
+  font:600 13px/1 "Barlow",system-ui,sans-serif;letter-spacing:.02em}
+#demo-ver select{font:inherit;color:#0a2148;background:#fff;border:0;border-radius:4px;padding:6px 8px;cursor:pointer}
+@media print{#demo-ver{display:none}}
+</style>
+<div id="demo-ver"><span>DEMO</span>
+<select aria-label="Website version" onchange="location.href=this.value"><option value="v1">Version 1 · Navy</option><option value="v2">Version 2 · Blue + gold</option><option value="v3" selected>Version 3 · Baby blue (latest)</option></select></div>
 </body>
 </html>
